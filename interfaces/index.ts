@@ -24,7 +24,7 @@ export interface PropertyProps {
 
 export interface ButtonProps {
   children?: ReactNode;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<any>) => void;
   type?: "button" | "submit" | "reset";
   variant?: "search" | "profile" | "info" | "primary" | "secondary" | "reserve";
   icon?: ReactNode; // for react-icons later
@@ -37,7 +37,7 @@ export interface CardProps {
 export interface PillProps {
   label: string;
   active?: boolean;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<any>) => void;
 }
 
 export interface BookingDetails {
@@ -54,4 +54,19 @@ export interface BookingDetails {
 
 export interface OrderSummaryProps {
   bookingDetails: BookingDetails;
+}
+
+export interface Review {
+  id: number;
+  name: string;
+  avatar: string;
+  experience: string;
+  date: string;
+  stay: string;
+  rating: number;
+  comment: string;
+}
+
+export interface ReviewSectionProps {
+  propertyId: number;
 }

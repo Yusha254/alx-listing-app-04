@@ -293,7 +293,7 @@ const PropertyDetail: React.FC<{ property: PropertyProps }> = ({ property }) => 
 
           {activeTab === "reviews" && (
             <div className="text-gray-500 italic">
-              <ReviewSection reviews={mockReviews} />
+              <ReviewSection propertyId={property.id} />
             </div>
           )}
 

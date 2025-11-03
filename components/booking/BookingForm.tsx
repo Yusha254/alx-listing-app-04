@@ -1,4 +1,5 @@
 import { useState } from "react";
+import axios from "axios";
 import CancellationPolicy from "./CancellationPolicy";
 import { FaRegCreditCard } from "react-icons/fa";
 import { IoChevronDownSharp } from "react-icons/io5";
@@ -6,9 +7,34 @@ import Button from "../common/Button";
 
 const BookingForm = () => {
   const [receiveText, setReceiveText] = useState(true);
+    const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phoneNumber: "",
+    cardNumber: "",
+    expirationDate: "",
+    cvv: "",
+    billingAddress: "",
+  });
 
-  const handleBook = () => {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
+
+  const handleBook = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+
+    try {
+      const response = await axios.post("/api/bookings", formData);
+      alert("Booking confirmed!");
+    } catch (error) {
+      setError("Failed to submit booking.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

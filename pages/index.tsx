@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import axios from "axios";
 import Image from "next/image";
 import HERO_IMAGE from "@/public/assets/hero.jpg";
 import Pill from "@/components/layout/Pill";
 import Card from "@/components/common/Card";
-import { PROPERTYLISTINGSAMPLE } from "@/constants";
+import { PropertyProps } from "@/interfaces";
 
 // Filters you want to display:
 const filters = [
@@ -17,12 +18,33 @@ const filters = [
 
 export default function Home() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [properties, setProperties] = useState<PropertyProps[]>([]);
+  const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+    const fetchProperties = async () => {
+      try {
+        const response = await axios.get("/api/properties");
+        setProperties(response.data);
+      } catch (error) {
+        console.error("Error fetching properties:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProperties();
+  }, []);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
 
   // Filter the properties based on activeFilter
   const filteredProperties =
     activeFilter === "All"
-      ? PROPERTYLISTINGSAMPLE
-      : PROPERTYLISTINGSAMPLE.filter((property) =>
+      ? properties
+      : properties.filter((property) =>
           property.category.some(
             (cat) =>
               cat.toLowerCase() === activeFilter.toLowerCase() // exact match
